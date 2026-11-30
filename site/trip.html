@@ -195,7 +195,8 @@
         + dl([["חברה",f.airline],["טיסה",f.flightNo],["המראה",f.dep],["נחיתה",f.arr],["אישור",f.pnr],["מחיר",f.price]])+`</div>`; }
     if(d.transport){ const t=d.transport;
       info+=`<div class="info"><h4>🚆 <span class="ttl">מעבר בין ערים</span>${statusBadge(t.status)}</h4>`
-        + dl([["אמצעי",t.mode],["מסלול",t.route],["משך",t.duration],["אסמכתה",t.ref],["מחיר",t.price]])+`</div>`; }
+        + dl([["אמצעי",t.mode],["מסלול",t.route],["משך",t.duration],["אסמכתה",t.ref],["מחיר",t.price]])
+        + (t.tickets?`<dl><dt>🎫 כרטיסים</dt><dd><a href="${esc(t.tickets)}" target="_blank" rel="noopener">פתח את הכרטיסים ב-Gmail ↗</a></dd></dl>`:'')+`</div>`; }
     if(d.hotel){ const h=d.hotel;
       info+=`<div class="info"><h4>🏨 <span class="ttl">לינה</span>${statusBadge(h.status)}</h4>`
         + dl([["מלון",h.name],["אזור",h.area],["צ'ק-אין",h.checkin],["צ'ק-אאוט",h.checkout],["לילות",h.nights],["אישור",h.confirmation],["מחיר/לילה",h.pricePerNight]])+`</div>`; }
